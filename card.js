@@ -130,13 +130,26 @@ $('#env').onclick=async()=>{
   B.classList.add('opening','fly');B.classList.remove('closed');plant();T0=now;mode='bloom';
 };
 cat.onclick=()=>{happy=now+2.2;cat.classList.add('purr');clearTimeout(cat.t);cat.t=setTimeout(()=>cat.classList.remove('purr'),1800);purr();navigator.vibrate?.([30,30,30,30,30,30,30,30,30]);
-  const r=cat.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.3,12,1.15,true);$('.pet').textContent='Мур-мур-мур'};
+  const r=cat.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.3,12,1.15,true);$('.pet').textContent='Мур-мур-мур';$('.pet').classList.remove('wait');B.classList.add('petted');clearTimeout(openT);openT=setTimeout(openLetter,calm?0:1300)};
+
+/* ---------- letter: opens after a stroke, closes with the cross, Esc or a tap outside ---------- */
+const letter=$('#letter'),fresh=()=>{$('.pet').textContent='Погладь меня';$('.pet').classList.add('wait');$('.down').hidden=true;B.classList.remove('petted')};fresh();
+$('.pet').onclick=()=>{if(B.classList.contains('petted')&&!$('.down').hidden)openLetter();else cat.click()};
+$('.down').onclick=()=>$('.recipe').scrollIntoView({behavior:calm?'auto':'smooth'});
+let openT=0,lineT=[];
+function openLetter(){if(letter.open||mode!=='card')return;
+  letter.classList.remove('bye');letter.showModal();letter.scrollTop=0;document.documentElement.style.overflow='hidden';
+  $$('.ln').forEach((l,i)=>lineT.push(setTimeout(()=>l.classList.add('on'),calm?0:600+i*900)))}
+function closeLetter(){if(!letter.open||letter.classList.contains('bye'))return;
+  letter.classList.add('bye');setTimeout(()=>letter.close(),calm?0:290)}
+letter.addEventListener('close',()=>{letter.classList.remove('bye');lineT.forEach(clearTimeout);lineT=[];$$('.ln').forEach(l=>l.classList.remove('on'));document.documentElement.style.overflow='';$('.pet').textContent='Письмо ещё раз';$('.down').hidden=false});
+letter.addEventListener('cancel',e=>{e.preventDefault();closeLetter()});
+letter.onclick=e=>{if(!e.target.closest('.paper')||e.target.closest('.x,.shut'))closeLetter()};
 $('#card').addEventListener('click',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY,6,.75)});
 const pick=['daisy','sunflower','rose_pink','peony_pink'];
 $$('.recipe li button').forEach((b,i)=>{b.setAttribute('aria-pressed','false');$('i',b).innerHTML=`<img alt="" src="img/${pick[i]}.webp">`;
-  b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);const all=$$('.recipe .on').length===4,d=$('.done');d.classList.toggle('all',all);d.textContent=all?'Кошка идёт на поправку!':'Отмечай, что уже принято';
+  b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);const all=$$('.recipe .on').length===4,d=$('.done');d.classList.toggle('all',all);d.textContent=all?'Кошка идёт на поправку!':'';
     const r=$('i',b).getBoundingClientRect();if(on)burst(r.left+25,r.top+25,7,.7);if(all)for(let k=0;k<5;k++)setTimeout(()=>burst(rnd(W*.15,W*.85),rnd(H*.25,H*.7),10,1.2,true),k*170)}});
-const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();$$('.ln').forEach((l,i)=>setTimeout(()=>l.classList.add('on'),i*1000))},{threshold:.25});io.observe($('.letter'));
 const bed=$('.bed');for(let i=0;i<34;i++){const m=document.createElement('img'),row=i%3,s=100+rnd(46);m.alt='';m.src=`img/${KINDS[(i*5)%14]}.webp`;m.style.cssText=`width:${s}px;left:${(Math.floor(i/3)+row*.33)*9.6-14}%;top:${96+row*58+rnd(18)}px;animation-delay:${-rnd(5)}s;z-index:${row}`;bed.append(m)}
 [['sprig',-6,8,96],['hydrangea',-9,26,104],['sunflower',9,44,92],['peony_pink',27,60,88],['daisy',45,74,66],['rose_red',57,60,86],['anemone_violet',74,40,90],['dahlia_gold',88,18,100]].forEach(([k,x,y,s],i)=>{const m=document.createElement('img');m.alt='';m.src=`img/${k}.webp`;m.style.cssText=`width:${s}px;left:${x}%;top:${y}px;transition-delay:${i*.09}s;animation-delay:-${i*.8}s`;$('.garland').append(m)});
-$('#again').onclick=()=>{$('.garland').classList.remove('on');petals.length=bits.length=0;scrollTo(0,0);B.className='closed';$('#card').inert=true;$('.hint').textContent='Нажми на лапку';mode='idle';busy=false};
+$('#again').onclick=()=>{clearTimeout(openT);fresh();$('.garland').classList.remove('on');petals.length=bits.length=0;scrollTo(0,0);B.className='closed';$('#card').inert=true;$('.hint').textContent='Нажми на лапку';mode='idle';busy=false};
