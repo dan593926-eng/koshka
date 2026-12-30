@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Открытка для кошки</title>
+<meta name="description" content="Внутри кое-что для тебя">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#dce8f7">
+<meta property="og:title" content="Открытка для кошки">
+<meta property="og:description" content="Внутри кое-что для тебя">
+<meta property="og:image" content="https://dan593926-eng.github.io/koshka/og.jpg">
+<meta property="og:url" content="https://dan593926-eng.github.io/koshka/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/daisy.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Pacifico&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="closed">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<button id="env" aria-label="Открыть открытку">
+  <span class="env">
+    <svg class="back" viewBox="0 0 280 190"><rect width="280" height="190" rx="12" fill="#f3a9b8"/></svg>
+    <span class="flap"><svg viewBox="0 0 280 122"><path d="M10 0H270Q284 2 274 12L152 116Q140 126 128 116L6 12Q-4 2 10 0Z" fill="#ffc9d3"/><path d="M6 12L128 116Q140 126 152 116L274 12" fill="none" stroke="#ef9caf" stroke-width="1.5"/></svg></span>
+    <svg class="front" viewBox="0 0 280 190"><path d="M0 14L118 104Q140 120 162 104L280 14V178Q280 190 268 190H12Q0 190 0 178Z" fill="#ffd9e0"/><path d="M4 186L112 99M276 186L168 99" stroke="#f3b3c1" stroke-width="1.5" fill="none"/><text x="140" y="177" text-anchor="middle">Кошке</text></svg>
+    <svg class="seal" viewBox="0 0 80 80"><path d="M40 3c8 0 10 5 17 7s12 5 14 13 6 9 6 17-5 10-7 17-5 12-13 14-9 6-17 6-10-5-17-7-12-5-14-13-6-9-6-17 5-10 7-17 5-12 13-14 9-6 17-6z" fill="#d92b4b"/><circle cx="40" cy="40" r="27" fill="#c21f3f"/><g fill="#ffd9e0"><path d="M40 39c7 0 14 8 14 14 0 7-7 6-14 6s-14 1-14-6c0-6 7-14 14-14z"/><ellipse cx="24" cy="38" rx="4.6" ry="6.2" transform="rotate(-24 24 38)"/><ellipse cx="34" cy="28" rx="4.8" ry="6.8" transform="rotate(-8 34 28)"/><ellipse cx="46" cy="28" rx="4.8" ry="6.8" transform="rotate(8 46 28)"/><ellipse cx="56" cy="38" rx="4.6" ry="6.2" transform="rotate(24 56 38)"/></g></svg>
+  </span>
+  <span class="hint">Нажми на лапку</span>
+</button>
+
+<main id="card" inert>
+  <section class="hero">
+    <h1><span>Выздоравливай,</span> <span>кошка!</span></h1>
+    <button id="cat" aria-label="Погладить кошку"><canvas width="640" height="800"></canvas></button>
+    <p class="pet">Погладь меня</p>
+    <div class="garland" aria-hidden="true"></div>
+  </section>
+  <section class="paper letter">
+    <svg class="clip" viewBox="0 0 30 74" aria-hidden="true"><path d="M8 22V56a7 7 0 0 0 14 0V14a10 10 0 0 0-20 0V54" fill="none" stroke="#8b97ad" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="ln">Кошка,</p>
+    <p class="ln">это целое поле цветов для тебя, чтобы болеть было не так грустно.</p>
+    <p class="ln">Отдыхай, кутайся в плед и спи сколько хочется. Пусть с каждым днём тебе будет легче.</p>
+    <p class="ln">Поправляйся скорее!</p>
+  </section>
+  <section class="recipe">
+    <h2>Рецепт для кошки</h2>
+    <ul>
+      <li><button><i></i><span><b>Тёплый плед</b>с головой, весь день</span></button></li>
+      <li><button><i></i><span><b>Вкусный чай</b>большими кружками</span></button></li>
+      <li><button><i></i><span><b>Мурчание</b>не меньше трёх раз в день</span></button></li>
+      <li><button><i></i><span><b>Обнимашки</b>без ограничений</span></button></li>
+    </ul>
+    <p class="done" aria-live="polite">Отмечай, что уже принято</p>
+  </section>
+  <footer><div class="bed" aria-hidden="true"></div><button id="again">Открыть ещё раз</button></footer>
+</main>
+<button id="snd" aria-label="Выключить музыку" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
+<script src="card.js"></script>
+</body>
+</html>
